@@ -21,7 +21,7 @@
 
 import unittest
 import warnings
-from enum import Enum
+from enum import IntEnum
 try:
     from unittest.mock import patch
 except ImportError:
@@ -51,6 +51,6 @@ class IntegrationTestCase(unittest.TestCase):
         mock_response = None
         self.patcher.stop()
 
-class StatusCode(Enum):
+class StatusCode(IntEnum):
     SUCCESS = 200
     ERROR = 400
