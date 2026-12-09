@@ -46,6 +46,7 @@ from facebook_business.adobjects import (abstractcrudobject,
                                    customaudience,
                                    productcatalog)
 from facebook_business.utils import version
+from facebook_business.video_uploader import VideoUploadRequest
 
 
 class CustomAudienceTestCase(unittest.TestCase):
@@ -450,6 +451,32 @@ class VersionUtilsTestCase(unittest.TestCase):
     def test_api_version_is_pulled(self):
         version_value = utils.version.get_version()
         assert re.search('[0-9]+\.[0-9]+\.[0-9]', version_value)
+
+
+class VideoUploadRequestTestCase(unittest.TestCase):
+
+    def test_upload_phases_use_graph_host(self):
+        for phase in ('start', 'transfer', 'finish'):
+            with self.subTest(phase=phase):
+                facebook_session = session.FacebookSession(access_token='test')
+                facebook_session.requests = Mock()
+                facebook_session.requests.request.return_value = Mock(
+                    text='{"success": true}', status_code=200, headers={}
+                )
+                request = VideoUploadRequest(
+                    api.FacebookAdsApi(facebook_session)
+                )
+                request.setParams({'upload_phase': phase})
+                request.send(('act_123', 'advideos'))
+                self.assertEqual(
+                    facebook_session.requests.request.call_args[0][1],
+                    'https://graph.facebook.com/' +
+                    api.FacebookAdsApi.API_VERSION + '/act_123/advideos',
+                )
+                sent_params = (
+                    facebook_session.requests.request.call_args[1]['data']
+                )
+                self.assertEqual(sent_params['upload_phase'], phase)
 
 
 class FacebookResponseTestCase(unittest.TestCase):
