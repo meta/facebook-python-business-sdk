@@ -31,7 +31,8 @@ import inspect
 import six
 import re
 import hashlib
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
+import requests
 from six.moves import urllib
 from sys import version_info
 from .. import api
@@ -451,6 +452,61 @@ class VersionUtilsTestCase(unittest.TestCase):
     def test_api_version_is_pulled(self):
         version_value = utils.version.get_version()
         assert re.search('[0-9]+\.[0-9]+\.[0-9]', version_value)
+
+
+class DebugLoggingTestCase(unittest.TestCase):
+
+    def test_binary_upload_debug_logging_preserves_api_result(self):
+        prepared = requests.Request(
+            'POST', 'https://graph.facebook.com/test',
+            files={'source': ('video.mp4', b'\xaf\xff')},
+        ).prepare()
+        for status, body in (
+            (200, '{"id": "video123"}'),
+            (400, '{"error": {"message": "Invalid video", "code": 100}}'),
+        ):
+            with self.subTest(status=status):
+                facebook_session = session.FacebookSession(access_token='test')
+                facebook_session.requests = Mock()
+                facebook_session.requests.request.return_value = Mock(
+                    text=body, status_code=status, headers={}, request=prepared
+                )
+                facebook_api = api.FacebookAdsApi(
+                    facebook_session, enable_debug_logger=True
+                )
+                with patch('builtins.print') as debug_output:
+                    if status == 200:
+                        self.assertEqual(
+                            facebook_api.call(
+                                'POST', ('act_123', 'advideos')
+                            ).json(),
+                            {'id': 'video123'},
+                        )
+                    else:
+                        with self.assertRaises(
+                            exceptions.FacebookRequestError
+                        ) as raised:
+                            facebook_api.call('POST', ('act_123', 'advideos'))
+                        self.assertEqual(
+                            raised.exception.api_error_code(), 100
+                        )
+                self.assertIn('binary', debug_output.call_args[0][0])
+
+    def test_text_request_keeps_curl_debug_output(self):
+        prepared = requests.Request(
+            'POST', 'https://graph.facebook.com/test', data={'name': 'example'}
+        ).prepare()
+        facebook_session = session.FacebookSession(access_token='test')
+        facebook_session.requests = Mock()
+        facebook_session.requests.request.return_value = Mock(
+            text='{"id": "123"}', status_code=200, headers={}, request=prepared
+        )
+        with patch('builtins.print') as debug_output:
+            facebook_api = api.FacebookAdsApi(
+                facebook_session, enable_debug_logger=True
+            )
+            facebook_api.call('POST', ('123',))
+        self.assertTrue(debug_output.call_args[0][0].startswith('curl'))
 
 
 class VideoUploadRequestTestCase(unittest.TestCase):

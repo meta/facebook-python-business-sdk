@@ -321,7 +321,14 @@ class FacebookAdsApi(object):
             )
         if self._enable_debug_logger:
             import curlify
-            print(curlify.to_curl(response.request))
+            try:
+                curl_command = curlify.to_curl(response.request)
+            except UnicodeDecodeError:
+                curl_command = (
+                    'Unable to format curl debug output: '
+                    'request contains binary data.'
+                )
+            print(curl_command)
         fb_response = FacebookResponse(
             body=response.text,
             headers=response.headers,
