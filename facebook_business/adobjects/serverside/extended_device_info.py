@@ -18,6 +18,10 @@
 # FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 # DEALINGS IN THE SOFTWARE.
 
+import pprint
+import six
+
+
 class ExtendedDeviceInfo(object):
 
     EXT_INFO_VERSION        = 0
