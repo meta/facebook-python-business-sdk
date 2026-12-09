@@ -21,8 +21,10 @@
 from facebook_business.adobjects.serverside.util import Util
 
 if Util.async_requests_available():
+    import asyncio
     import json
     import time
+    from unittest.mock import patch
     from unittest import TestCase
 
     from facebook_business.adobjects.serverside.event import Event
@@ -30,6 +32,55 @@ if Util.async_requests_available():
 
 
     class EventRequestAsyncTest(TestCase):
+        def execute_request(self, request):
+            loop = asyncio.new_event_loop()
+            try:
+                asyncio.set_event_loop(loop)
+                return loop.run_until_complete(request.execute())
+            finally:
+                loop.close()
+                asyncio.set_event_loop(None)
+
+        def test_execute_without_trace_id(self):
+            for count in (0, 1):
+                with self.subTest(events_received=count):
+                    request = EventRequestAsync(pixel_id='pixel123', events=[])
+
+                    async def create_event(session):
+                        return {'events_received': count, 'messages': []}
+
+                    with patch.object(request, 'create_event', create_event):
+                        result = self.execute_request(request)
+                    self.assertEqual(result.events_received, count)
+                    self.assertEqual(result.messages, [])
+                    self.assertIsNone(result.fbtrace_id)
+
+        def test_execute_preserves_trace_id_and_messages(self):
+            request = EventRequestAsync(pixel_id='pixel123', events=[])
+
+            async def create_event(session):
+                return {
+                    'events_received': 2,
+                    'messages': ['warning'],
+                    'fbtrace_id': 'trace123',
+                }
+
+            with patch.object(request, 'create_event', create_event):
+                result = self.execute_request(request)
+            self.assertEqual(result.events_received, 2)
+            self.assertEqual(result.messages, ['warning'])
+            self.assertEqual(result.fbtrace_id, 'trace123')
+
+        def test_execute_propagates_transport_failure(self):
+            request = EventRequestAsync(pixel_id='pixel123', events=[])
+
+            async def create_event(session):
+                raise RuntimeError('request failed')
+
+            with patch.object(request, 'create_event', create_event):
+                with self.assertRaisesRegex(RuntimeError, 'request failed'):
+                    self.execute_request(request)
+
         def test_get_params(self):
             event = Event(event_name='Purchase', event_time=int(time.time()))
             pixel_id = 'pixel123'

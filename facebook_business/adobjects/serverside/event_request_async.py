@@ -91,13 +91,17 @@ class EventRequestAsync(EventRequest):
         async with aiohttp.ClientSession() as session:
             response = await self.create_event(session)
             if response.get('events_received'):
-                return EventResponse(events_received=response['events_received'],
-                                           fbtrace_id=response['fbtrace_id'],
-                                           messages=response['messages'])
-            else: 
-                return EventResponse(events_received=0,
-                                           fbtrace_id=response['fbtrace_id'],
-                                           messages=response['messages']) 
+                return EventResponse(
+                    events_received=response['events_received'],
+                    fbtrace_id=response.get('fbtrace_id'),
+                    messages=response['messages'],
+                )
+            else:
+                return EventResponse(
+                    events_received=0,
+                    fbtrace_id=response.get('fbtrace_id'),
+                    messages=response['messages'],
+                )
 
     def normalize(self):
         normalized_events = []
