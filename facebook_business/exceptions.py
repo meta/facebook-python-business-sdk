@@ -51,7 +51,7 @@ class FacebookRequestError(FacebookError):
         self._api_blame_field_specs = None
         self._api_transient_error = False
 
-        if self._body and 'error' in self._body:
+        if isinstance(self._body, dict) and 'error' in self._body:
             self._error = self._body['error']
             error_data = self._error.get('error_data', str({}))
             if not isinstance(error_data, dict):

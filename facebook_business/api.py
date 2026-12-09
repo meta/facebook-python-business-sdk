@@ -83,6 +83,9 @@ class FacebookResponse(object):
     def is_success(self):
         """Returns boolean indicating if the call was successful."""
 
+        if self._http_status is not None and self._http_status >= 400:
+            return False
+
         json_body = self.json()
 
         if isinstance(json_body, collections_abc.Mapping) and 'error' in json_body:

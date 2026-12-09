@@ -31,6 +31,7 @@ import inspect
 import six
 import re
 import hashlib
+from unittest.mock import Mock
 from six.moves import urllib
 from sys import version_info
 from .. import api
@@ -452,6 +453,55 @@ class VersionUtilsTestCase(unittest.TestCase):
 
 
 class FacebookResponseTestCase(unittest.TestCase):
+
+    def test_http_errors_raise_with_non_json_bodies(self):
+        body = (
+            '<html><title>Facebook | Error</title>'
+            'Something went wrong</html>'
+        )
+        for status in (400, 500, 503):
+            for error_body in (
+                body, 'error: upstream failure', '{"success": true}'
+            ):
+                with self.subTest(status=status, body=error_body):
+                    http_response = Mock(
+                        text=error_body, status_code=status, headers={}
+                    )
+                    facebook_session = session.FacebookSession(
+                        access_token='test'
+                    )
+                    facebook_session.requests = Mock()
+                    facebook_session.requests.request.return_value = (
+                        http_response
+                    )
+                    facebook_api = api.FacebookAdsApi(facebook_session)
+                    with self.assertRaises(
+                        exceptions.FacebookRequestError
+                    ) as raised:
+                        facebook_api.call('GET', ('123', 'adcreatives'))
+                    self.assertEqual(raised.exception.http_status(), status)
+                    self.assertEqual(
+                        raised.exception.body(),
+                        api.FacebookResponse(body=error_body).json(),
+                    )
+
+    def test_json_response_success_flags(self):
+        for body, expected in (
+            ('{"id": "123"}', True),
+            ('{"success": true}', True),
+            ('{"success": false}', False),
+            ('{"error": {"message": "Invalid parameter"}}', False),
+        ):
+            with self.subTest(body=body):
+                self.assertEqual(
+                    api.FacebookResponse(
+                        body=body, http_status=200
+                    ).is_success(),
+                    expected,
+                )
+
+    def test_not_modified(self):
+        self.assertTrue(api.FacebookResponse(http_status=304).is_success())
 
     def test_is_success_200(self):
         resp = api.FacebookResponse(http_status=200)
