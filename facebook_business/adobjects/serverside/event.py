@@ -29,7 +29,8 @@ from facebook_business.adobjects.serverside.messaging_channel import MessagingCh
 from facebook_business.adobjects.serverside.original_event_data import OriginalEventData
 from facebook_business.adobjects.serverside.attribution_data import AttributionData
 from facebook_business.adobjects.serverside.preference import Preference
-from capi_param_builder import ParamBuilder
+from capi_param_builder import ParamBuilder, PlainDataObject
+from capi_param_builder.util import RequestContextAdaptor
 
 
 class Event(object):
@@ -83,6 +84,7 @@ class Event(object):
         self._context = None
         self._preference = None
         self._param_builder = None
+        self._request_fbp_cookie = None
         if event_source_url is not None:
             self.event_source_url = event_source_url
         if opt_out is not None:
@@ -536,7 +538,14 @@ class Event(object):
         self._context = context
         self._preference = preference if preference is not None else Preference()
         self._param_builder = ParamBuilder()
-        self._param_builder.process_request_from_context(context)
+        request = (
+            context
+            if isinstance(context, PlainDataObject)
+            else RequestContextAdaptor.extract(context)
+        )
+        cookies = request.cookies if request is not None else None
+        self._request_fbp_cookie = (cookies or {}).get('_fbp')
+        self._param_builder.process_request_from_context(request)
         return self
 
     def _apply_param_builder_defaults(self):
@@ -544,6 +553,9 @@ class Event(object):
         values, gated by Preference. No-op when set_request_context was never
         called. Idempotent: only fills fields that are currently empty, so the
         caller's explicit values always take precedence regardless of call order.
+        fbp is filled only from the request's own _fbp cookie: for a request
+        without one, ParamBuilder creates a value for the caller to store as a
+        cookie, and this SDK never sets cookies.
         """
         if self._param_builder is None or self._preference is None:
             return
@@ -555,7 +567,8 @@ class Event(object):
             user_data.fbc = builder_fbc
 
         builder_fbp = self._param_builder.get_fbp()
-        if self._preference.is_fbp_allowed and not user_data.fbp and builder_fbp:
+        if (self._preference.is_fbp_allowed and not user_data.fbp and builder_fbp
+                and self._is_request_fbp_cookie(builder_fbp)):
             user_data.fbp = builder_fbp
 
         self._user_data = user_data
@@ -571,6 +584,19 @@ class Event(object):
                 and not self._referrer_url
                 and builder_referrer_url):
             self.referrer_url = builder_referrer_url
+
+    def _is_request_fbp_cookie(self, fbp):
+        """Whether fbp is the request's _fbp cookie, as sent or with the
+        appendix ParamBuilder adds to it. An Event unpickled from an SDK
+        version without _request_fbp_cookie (unpickling skips __init__) gives
+        False: the source of fbp can't be checked."""
+        cookie = getattr(self, '_request_fbp_cookie', None)
+        if not isinstance(cookie, str) or cookie == '':
+            return False
+        if fbp == cookie:
+            return True
+        prefix = cookie + '.'
+        return fbp.startswith(prefix) and '.' not in fbp[len(prefix):]
 
     def get_request_context(self):
         """Gets the request context object.

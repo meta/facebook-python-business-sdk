@@ -4,6 +4,7 @@
 # This source code is licensed under the license found in the
 # LICENSE file in the root directory of this source tree.
 
+import pickle
 from unittest import TestCase
 from unittest.mock import MagicMock, patch
 
@@ -107,7 +108,8 @@ class EventRequestContextTest(TestCase):
         pb = _mock_param_builder(fbp='fb.1.1700000000000.987654321')
         with patch(PB_PATH, return_value=pb):
             event = Event(event_name='PageView', event_time=1700000011)
-            event.set_request_context({})
+            event.set_request_context(
+                {'HTTP_COOKIE': '_fbp=fb.1.1700000000000.987654321'})
 
         payload = event.normalize()
         self.assertEqual(
@@ -333,6 +335,59 @@ class RealParamBuilderIntegrationTest(TestCase):
         self.assertTrue(
             fbp.startswith('fb.1.1700000000000.987654321'),
             'fbp should be extracted from the _fbp cookie, got: ' + repr(fbp))
+
+    def test_real_builder_auto_populates_fbp_from_cookie_with_appendix(self):
+        ctx = self._wsgi_ctx()
+        ctx['HTTP_COOKIE'] = '_fbp=fb.1.1700000000000.987654321.Ag'
+        payload = (Event(event_name='PageView', event_time=1700000012)
+                   .set_request_context(ctx).normalize())
+        self.assertEqual(payload['user_data']['fbp'],
+                         'fb.1.1700000000000.987654321.Ag')
+
+    def test_real_builder_keeps_fbp_cookie_with_v2_appendix(self):
+        # A cookie ParamBuilder created and the site stored on an earlier
+        # request. Its 8-character appendix marks it newly created, but the
+        # browser has it, so it is sent unchanged.
+        ctx = self._wsgi_ctx()
+        ctx['HTTP_COOKIE'] = '_fbp=fb.1.1700000000000.987654321.AQECAQMA'
+        payload = (Event(event_name='PageView', event_time=1700000015)
+                   .set_request_context(ctx).normalize())
+        self.assertEqual(payload['user_data']['fbp'], 'fb.1.1700000000000.987654321.AQECAQMA')
+
+    # ParamBuilder creates an _fbp when the request has no valid one and
+    # returns it for the caller to store. The SDK never sets cookies, so that
+    # value would reach Meta without reaching the browser.
+
+    def test_real_builder_skips_fbp_created_for_request_without_cookie(self):
+        ctx = self._wsgi_ctx()
+        ctx['HTTP_COOKIE'] = '_fbc=fb.1.1700000000000.AbCdEf12345'
+        payload = (Event(event_name='PageView', event_time=1700000013)
+                   .set_request_context(ctx).normalize())
+        self.assertNotIn('fbp', payload['user_data'])
+        self.assertTrue(payload['user_data']['fbc']
+                        .startswith('fb.1.1700000000000.AbCdEf12345'))
+
+    def test_real_builder_skips_fbp_created_to_replace_invalid_cookie(self):
+        for cookie in ('fb.1', 'fb.1.1700000000000', 'not-an-fbp'):
+            ctx = self._wsgi_ctx()
+            ctx['HTTP_COOKIE'] = '_fbp=' + cookie
+            payload = (Event(event_name='PageView', event_time=1700000014)
+                       .set_request_context(ctx).normalize())
+            self.assertNotIn('fbp', payload.get('user_data', {}), cookie)
+
+    def test_event_pickled_by_older_sdk_is_sent_without_fbp(self):
+        # An Event pickled after set_request_context() by an SDK version
+        # without _request_fbp_cookie (unpickling skips __init__): fbp's source
+        # can't be checked, so it is left out and the other keys are kept.
+        event = (Event(event_name='Purchase', event_time=1700000016,
+                       user_data=UserData(email='shopper@example.com'))
+                 .set_request_context(self._wsgi_ctx()))
+        del event._request_fbp_cookie
+        user_data = pickle.loads(pickle.dumps(event)).normalize()['user_data']
+        self.assertEqual(user_data['em'],
+                         UserData(email='shopper@example.com').normalize()['em'])
+        self.assertNotIn('fbp', user_data)
+        self.assertTrue(user_data['fbc'].startswith('fb.1.1700000000000.AbCdEf12345'))
 
     def test_real_builder_auto_populates_fbc_from_cookie(self):
         payload = (Event(event_name='PageView', event_time=1700000010)

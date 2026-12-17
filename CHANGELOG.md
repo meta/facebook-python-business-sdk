@@ -3,6 +3,11 @@
 All notable changes to this project will be documented in this file.
 
 ## Unreleased
+### Changed
+- Without an `_fbp` cookie in the request, `Event.set_request_context` no longer fills `fbp` with a generated value. An event whose only match key was that value now has no match key (a user agent alone is not one), which the Conversions API rejects. Set another match key on such events, such as email, phone, `external_id`, `fbc`, or the client IP address (with the user agent).
+
+### Fixed
+- `Event.set_request_context` no longer sends an `fbp` that ParamBuilder created for a request without a valid `_fbp` cookie. ParamBuilder returns that value for the caller to store as a cookie, and the SDK never sets cookies, so it was a browser ID the browser never had. `fbp` is now filled only from the request's own `_fbp` cookie.
 
 ## v25.0.3
 ### Added
