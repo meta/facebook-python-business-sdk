@@ -317,7 +317,7 @@ class ExtendedDeviceInfo(object):
 
     def __eq__(self, other):
         """Returns true if both objects are equal"""
-        if not isinstance(other, Event):
+        if not isinstance(other, ExtendedDeviceInfo):
             return False
 
         return self.__dict__ == other.__dict__
