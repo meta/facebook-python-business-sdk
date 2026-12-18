@@ -14,32 +14,34 @@ github and we'll fix in our codegen framework. We'll not be able to accept
 pull request for this class.
 """
 
-class CommercePayout(
+class ProductSetVehicleOffersGet(
     AbstractObject,
 ):
 
     def __init__(self, api=None):
-        super(CommercePayout, self).__init__()
-        self._isCommercePayout = True
+        super(ProductSetVehicleOffersGet, self).__init__()
+        self._isProductSetVehicleOffersGet = True
         self._api = api
 
     class Field(AbstractObject.Field):
-        amount = 'amount'
-        payout_date = 'payout_date'
-        payout_reference_id = 'payout_reference_id'
-        status = 'status'
-        transfer_id = 'transfer_id'
+        data = 'data'
+        paging = 'paging'
+        summary = 'summary'
+
+    class DisplayFormat:
+        carousel_ad = 'CAROUSEL_AD'
+        shops_pdp = 'SHOPS_PDP'
+        single_ad = 'SINGLE_AD'
 
     _field_types = {
-        'amount': 'Object',
-        'payout_date': 'string',
-        'payout_reference_id': 'string',
-        'status': 'string',
-        'transfer_id': 'string',
+        'data': 'list<object>',
+        'paging': 'object',
+        'summary': 'object',
     }
     @classmethod
     def _get_field_enum_info(cls):
         field_enum_info = {}
+        field_enum_info['DisplayFormat'] = ProductSetVehicleOffersGet.DisplayFormat.__dict__.values()
         return field_enum_info
 
 

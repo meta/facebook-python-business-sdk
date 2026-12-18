@@ -29,24 +29,25 @@ class AdCampaign(
     class Field(AbstractObject.Field):
         id = 'id'
 
-    def gendelete(self, fields=None, params=None, batch=None, success=None, failure=None, pending=False):
+    def genget(self, fields=None, params=None, batch=None, success=None, failure=None, pending=False):
         from facebook_business.utils import api_utils
         if batch is None and (success is not None or failure is not None):
           api_utils.warning('`success` and `failure` callback only work for batch call.')
-        from facebook_business.adobjects.adcampaigndelete import AdCampaignDelete
+        from facebook_business.adobjects.adcampaignget import AdCampaignGet
         param_types = {
+            'fields': 'string',
         }
         enums = {
         }
         request = FacebookRequest(
             node_id=self['id'],
-            method='DELETE',
+            method='GET',
             endpoint='/',
             api=self._api,
             param_checker=TypeChecker(param_types, enums),
-            target_class=AdCampaignDelete,
+            target_class=AdCampaignGet,
             api_type='EDGE',
-            response_parser=ObjectParser(target_class=AdCampaignDelete, api=self._api),
+            response_parser=ObjectParser(target_class=AdCampaignGet, api=self._api),
         )
         request.add_params(params)
         request.add_fields(fields)

@@ -32,6 +32,7 @@ class AdCreativeGet(
         actor_type = 'actor_type'
         ad_disclaimer_spec = 'ad_disclaimer_spec'
         adlabels = 'adlabels'
+        app_experience_spec = 'app_experience_spec'
         applink_treatment = 'applink_treatment'
         asset_feed_spec = 'asset_feed_spec'
         authorization_category = 'authorization_category'
@@ -63,6 +64,7 @@ class AdCreativeGet(
         image_crops = 'image_crops'
         image_hash = 'image_hash'
         image_url = 'image_url'
+        instagram_actor_id = 'instagram_actor_id'
         instagram_branded_content = 'instagram_branded_content'
         instagram_permalink_url = 'instagram_permalink_url'
         instagram_user_id = 'instagram_user_id'
@@ -87,6 +89,7 @@ class AdCreativeGet(
         platform_customizations = 'platform_customizations'
         playable_asset_id = 'playable_asset_id'
         portrait_customizations = 'portrait_customizations'
+        product_data = 'product_data'
         product_set_id = 'product_set_id'
         product_suggestion_settings = 'product_suggestion_settings'
         recommender_settings = 'recommender_settings'
@@ -347,6 +350,7 @@ class AdCreativeGet(
         'actor_type': 'ActorType',
         'ad_disclaimer_spec': 'object',
         'adlabels': 'list<object>',
+        'app_experience_spec': 'object',
         'applink_treatment': 'ApplinkTreatment',
         'asset_feed_spec': 'object',
         'authorization_category': 'AuthorizationCategory',
@@ -378,6 +382,7 @@ class AdCreativeGet(
         'image_crops': 'object',
         'image_hash': 'string',
         'image_url': 'string',
+        'instagram_actor_id': 'int',
         'instagram_branded_content': 'object',
         'instagram_permalink_url': 'string',
         'instagram_user_id': 'int',
@@ -402,6 +407,7 @@ class AdCreativeGet(
         'platform_customizations': 'object',
         'playable_asset_id': 'int',
         'portrait_customizations': 'object',
+        'product_data': 'list<object>',
         'product_set_id': 'int',
         'product_suggestion_settings': 'object',
         'recommender_settings': 'object',
@@ -414,7 +420,7 @@ class AdCreativeGet(
         'template_url_spec': 'object',
         'threads_media_id': 'int',
         'threads_user_id': 'int',
-        'thumbnail_id': 'int',
+        'thumbnail_id': 'string',
         'thumbnail_url': 'string',
         'title': 'string',
         'uca_draft_version': 'int',

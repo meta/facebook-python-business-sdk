@@ -439,9 +439,9 @@ class IGUser(
             endpoint='/business_messaging_feature_status',
             api=self._api,
             param_checker=TypeChecker(param_types, enums),
-            target_class=IGUser,
+            target_class=AbstractCrudObject,
             api_type='EDGE',
-            response_parser=ObjectParser(target_class=IGUser, api=self._api),
+            response_parser=ObjectParser(target_class=AbstractCrudObject, api=self._api),
         )
         request.add_params(params)
         request.add_fields(fields)

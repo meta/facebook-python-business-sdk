@@ -14,28 +14,34 @@ github and we'll fix in our codegen framework. We'll not be able to accept
 pull request for this class.
 """
 
-class CreativeGenerationsGet(
+class ProductFeedHomeListingsGet(
     AbstractObject,
 ):
 
     def __init__(self, api=None):
-        super(CreativeGenerationsGet, self).__init__()
-        self._isCreativeGenerationsGet = True
+        super(ProductFeedHomeListingsGet, self).__init__()
+        self._isProductFeedHomeListingsGet = True
         self._api = api
 
     class Field(AbstractObject.Field):
-        applied_config = 'applied_config'
-        creative_strategies = 'creative_strategies'
-        generation_request_id = 'generation_request_id'
+        data = 'data'
+        paging = 'paging'
+        summary = 'summary'
+
+    class DisplayFormat:
+        carousel_ad = 'CAROUSEL_AD'
+        shops_pdp = 'SHOPS_PDP'
+        single_ad = 'SINGLE_AD'
 
     _field_types = {
-        'applied_config': 'object',
-        'creative_strategies': 'list<object>',
-        'generation_request_id': 'string',
+        'data': 'list<object>',
+        'paging': 'object',
+        'summary': 'object',
     }
     @classmethod
     def _get_field_enum_info(cls):
         field_enum_info = {}
+        field_enum_info['DisplayFormat'] = ProductFeedHomeListingsGet.DisplayFormat.__dict__.values()
         return field_enum_info
 
 

@@ -746,7 +746,6 @@ class IGUserForIGOnlyAPI(
         }
         enums = {
             'subscribed_fields_enum': [
-                'agent_messages',
                 'comment_poll_response',
                 'comments',
                 'creator_marketplace_invited_creator_onboarding',

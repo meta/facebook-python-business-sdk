@@ -48,8 +48,12 @@ class AdStudy(
         cells = 'cells'
         confidence_level = 'confidence_level'
         creative_test_config = 'creative_test_config'
+        execution_options = 'execution_options'
         objectives = 'objectives'
         viewers = 'viewers'
+
+    class ExecutionOptions:
+        validate_only = 'validate_only'
 
     class Type:
         backend_ab_testing = 'BACKEND_AB_TESTING'
@@ -143,6 +147,7 @@ class AdStudy(
             'creative_test_config': 'map',
             'description': 'string',
             'end_time': 'int',
+            'execution_options': 'list<execution_options_enum>',
             'name': 'string',
             'objectives': 'list<Object>',
             'observation_end_time': 'int',
@@ -151,6 +156,7 @@ class AdStudy(
             'viewers': 'list<int>',
         }
         enums = {
+            'execution_options_enum': AdStudy.ExecutionOptions.__dict__.values(),
             'type_enum': AdStudy.Type.__dict__.values(),
         }
         request = FacebookRequest(
@@ -358,12 +364,14 @@ class AdStudy(
         'cells': 'list<Object>',
         'confidence_level': 'float',
         'creative_test_config': 'map',
+        'execution_options': 'list<ExecutionOptions>',
         'objectives': 'list<Object>',
         'viewers': 'list<int>',
     }
     @classmethod
     def _get_field_enum_info(cls):
         field_enum_info = {}
+        field_enum_info['ExecutionOptions'] = AdStudy.ExecutionOptions.__dict__.values()
         field_enum_info['Type'] = AdStudy.Type.__dict__.values()
         return field_enum_info
 

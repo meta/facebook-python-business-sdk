@@ -29,6 +29,7 @@ class UserPageOneTimeOptInTokenSettings(
     class Field(AbstractObject.Field):
         creation_timestamp = 'creation_timestamp'
         custom_audience_ids = 'custom_audience_ids'
+        is_previously_messaged = 'is_previously_messaged'
         next_eligible_time = 'next_eligible_time'
         next_eligible_time_for_paid_messaging = 'next_eligible_time_for_paid_messaging'
         notification_messages_frequency = 'notification_messages_frequency'
@@ -80,6 +81,7 @@ class UserPageOneTimeOptInTokenSettings(
     _field_types = {
         'creation_timestamp': 'int',
         'custom_audience_ids': 'list<string>',
+        'is_previously_messaged': 'bool',
         'next_eligible_time': 'int',
         'next_eligible_time_for_paid_messaging': 'int',
         'notification_messages_frequency': 'string',

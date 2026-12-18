@@ -14,24 +14,22 @@ github and we'll fix in our codegen framework. We'll not be able to accept
 pull request for this class.
 """
 
-class CreativeDiagnosticsPost(
+class AdAccountPromotePagesGet(
     AbstractObject,
 ):
 
     def __init__(self, api=None):
-        super(CreativeDiagnosticsPost, self).__init__()
-        self._isCreativeDiagnosticsPost = True
+        super(AdAccountPromotePagesGet, self).__init__()
+        self._isAdAccountPromotePagesGet = True
         self._api = api
 
     class Field(AbstractObject.Field):
-        applied_config = 'applied_config'
-        creative_strategies = 'creative_strategies'
-        generation_request_id = 'generation_request_id'
+        data = 'data'
+        paging = 'paging'
 
     _field_types = {
-        'applied_config': 'object',
-        'creative_strategies': 'list<object>',
-        'generation_request_id': 'string',
+        'data': 'list<object>',
+        'paging': 'object',
     }
     @classmethod
     def _get_field_enum_info(cls):

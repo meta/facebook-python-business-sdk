@@ -27,6 +27,7 @@ class CollaborativeAdsShareSettings(
         super(CollaborativeAdsShareSettings, self).__init__(fbid, parent_id, api)
 
     class Field(AbstractObject.Field):
+        additional_utm_params = 'additional_utm_params'
         agency_business = 'agency_business'
         id = 'id'
         product_catalog_proxy_id = 'product_catalog_proxy_id'
@@ -65,6 +66,7 @@ class CollaborativeAdsShareSettings(
             return request.execute()
 
     _field_types = {
+        'additional_utm_params': 'list<map<string, string>>',
         'agency_business': 'Business',
         'id': 'string',
         'product_catalog_proxy_id': 'string',

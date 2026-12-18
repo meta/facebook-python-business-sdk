@@ -67,6 +67,7 @@ class BusinessOwnedProductCatalogsPost(
         external_event_sources = 'external_event_sources'
         fallback_image_url = 'fallback_image_url'
         feed_count = 'feed_count'
+        flights = 'flights'
         has_external_event_source_associated_skip_privacy = 'has_external_event_source_associated_skip_privacy'
         has_issues = 'has_issues'
         has_localized_overrides = 'has_localized_overrides'
@@ -75,6 +76,7 @@ class BusinessOwnedProductCatalogsPost(
         hotels = 'hotels'
         hpi_count = 'hpi_count'
         id = 'id'
+        internal_catalog_segment_use_cases = 'internal_catalog_segment_use_cases'
         is_catalog_segment = 'is_catalog_segment'
         is_eligible_for_category_targeting = 'is_eligible_for_category_targeting'
         is_eligible_for_checkout = 'is_eligible_for_checkout'
@@ -96,6 +98,7 @@ class BusinessOwnedProductCatalogsPost(
         sub_vertical = 'sub_vertical'
         suggested_conversion_event = 'suggested_conversion_event'
         user_tasks = 'user_tasks'
+        vehicle_offers = 'vehicle_offers'
         vehicles = 'vehicles'
         vertical = 'vertical'
         website_onboarding_settings = 'website_onboarding_settings'
@@ -201,6 +204,7 @@ class BusinessOwnedProductCatalogsPost(
         'external_event_sources': 'object',
         'fallback_image_url': 'list<string>',
         'feed_count': 'int',
+        'flights': 'object',
         'has_external_event_source_associated_skip_privacy': 'bool',
         'has_issues': 'bool',
         'has_localized_overrides': 'bool',
@@ -209,6 +213,7 @@ class BusinessOwnedProductCatalogsPost(
         'hotels': 'object',
         'hpi_count': 'int',
         'id': 'int',
+        'internal_catalog_segment_use_cases': 'list<string>',
         'is_catalog_segment': 'bool',
         'is_eligible_for_category_targeting': 'bool',
         'is_eligible_for_checkout': 'bool',
@@ -230,6 +235,7 @@ class BusinessOwnedProductCatalogsPost(
         'sub_vertical': 'string',
         'suggested_conversion_event': 'SuggestedConversionEvent',
         'user_tasks': 'object',
+        'vehicle_offers': 'object',
         'vehicles': 'object',
         'vertical': 'string',
         'website_onboarding_settings': 'object',

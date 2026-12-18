@@ -241,9 +241,9 @@ class User(
             endpoint='/access_tokens',
             api=self._api,
             param_checker=TypeChecker(param_types, enums),
-            target_class=User,
+            target_class=AbstractCrudObject,
             api_type='EDGE',
-            response_parser=ObjectParser(target_class=User, api=self._api),
+            response_parser=ObjectParser(target_class=AbstractCrudObject, api=self._api),
         )
         request.add_params(params)
         request.add_fields(fields)
@@ -381,6 +381,7 @@ class User(
             'creative_test_config': 'map',
             'description': 'string',
             'end_time': 'int',
+            'execution_options': 'list<execution_options_enum>',
             'name': 'string',
             'objectives': 'list<Object>',
             'observation_end_time': 'int',
@@ -389,6 +390,7 @@ class User(
             'viewers': 'list<int>',
         }
         enums = {
+            'execution_options_enum': AdStudy.ExecutionOptions.__dict__.values(),
             'type_enum': AdStudy.Type.__dict__.values(),
         }
         request = FacebookRequest(

@@ -42,6 +42,8 @@ class InstagramInsightsResult(
         surface_type = 'surface_type'
 
     class Metric:
+        combined_follows = 'combined_follows'
+        combined_views = 'combined_views'
         comments = 'comments'
         crossposted_views = 'crossposted_views'
         facebook_views = 'facebook_views'

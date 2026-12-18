@@ -77,6 +77,9 @@ class AdsInsights(
         configurable_creative_format_performance_converters = 'configurable_creative_format_performance_converters'
         configurable_creative_format_performance_impressions = 'configurable_creative_format_performance_impressions'
         configurable_creative_format_performance_spend = 'configurable_creative_format_performance_spend'
+        configurable_net_new_reach = 'configurable_net_new_reach'
+        configurable_net_new_reach_fraction = 'configurable_net_new_reach_fraction'
+        configurable_net_new_reach_returning = 'configurable_net_new_reach_returning'
         configurable_placement_ptc_conversions = 'configurable_placement_ptc_conversions'
         configurable_placement_ptc_converters = 'configurable_placement_ptc_converters'
         configurable_placement_ptc_reach = 'configurable_placement_ptc_reach'
@@ -377,6 +380,7 @@ class AdsInsights(
         media_type = 'media_type'
         mmm = 'mmm'
         msa_seller_name = 'msa_seller_name'
+        net_new_reach_period_start = 'net_new_reach_period_start'
         overlap_segment = 'overlap_segment'
         pa_creator_ig_handle = 'pa_creator_ig_handle'
         place_page_id = 'place_page_id'
@@ -517,10 +521,13 @@ class AdsInsights(
         'configurable_audience_overlap_with_conv_exposure_reach': 'string',
         'configurable_creative_format_performance_adset_count': 'string',
         'configurable_creative_format_performance_clicks': 'string',
-        'configurable_creative_format_performance_conversions': 'string',
-        'configurable_creative_format_performance_converters': 'string',
+        'configurable_creative_format_performance_conversions': 'list<AdsActionStats>',
+        'configurable_creative_format_performance_converters': 'list<AdsActionStats>',
         'configurable_creative_format_performance_impressions': 'string',
         'configurable_creative_format_performance_spend': 'string',
+        'configurable_net_new_reach': 'string',
+        'configurable_net_new_reach_fraction': 'string',
+        'configurable_net_new_reach_returning': 'string',
         'configurable_placement_ptc_conversions': 'string',
         'configurable_placement_ptc_converters': 'string',
         'configurable_placement_ptc_reach': 'string',

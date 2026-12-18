@@ -309,6 +309,9 @@ class AdSet(
         value_25 = '25'
         value_26 = '26'
         value_27 = '27'
+        value_28 = '28'
+        value_29 = '29'
+        value_30 = '30'
 
     class TuneForCategory:
         credit = 'CREDIT'

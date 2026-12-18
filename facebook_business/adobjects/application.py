@@ -425,6 +425,7 @@ class Application(
             'advertiser_id': 'string',
             'advertiser_tracking_enabled': 'bool',
             'anon_id': 'string',
+            'anon_id_early_read': 'bool',
             'app_user_id': 'string',
             'application_tracking_enabled': 'bool',
             'attribution': 'string',

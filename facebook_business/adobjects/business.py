@@ -53,6 +53,8 @@ class Business(
         vertical = 'vertical'
         vertical_id = 'vertical_id'
         whatsapp_business_manager_messaging_limit = 'whatsapp_business_manager_messaging_limit'
+        business = 'business'
+        permitted_tasks = 'permitted_tasks'
 
     class VerificationStatus:
         expired = 'expired'
@@ -74,6 +76,13 @@ class Business(
         tier_50 = 'TIER_50'
         tier_unlimited = 'TIER_UNLIMITED'
         untiered = 'UNTIERED'
+
+    class PermittedTasks:
+        aa_analyze = 'AA_ANALYZE'
+        advertise = 'ADVERTISE'
+        analyze = 'ANALYZE'
+        draft = 'DRAFT'
+        manage = 'MANAGE'
 
     class TwoFactorType:
         admin_required = 'admin_required'
@@ -104,35 +113,6 @@ class Business(
         technology = 'TECHNOLOGY'
         telecom = 'TELECOM'
         travel = 'TRAVEL'
-
-    class PermittedTasks:
-        advertise = 'ADVERTISE'
-        analyze = 'ANALYZE'
-        create_content = 'CREATE_CONTENT'
-        global_structure_management = 'GLOBAL_STRUCTURE_MANAGEMENT'
-        manage = 'MANAGE'
-        manage_leads = 'MANAGE_LEADS'
-        messaging = 'MESSAGING'
-        moderate = 'MODERATE'
-        moderate_community = 'MODERATE_COMMUNITY'
-        pages_messaging = 'PAGES_MESSAGING'
-        pages_messaging_subscriptions = 'PAGES_MESSAGING_SUBSCRIPTIONS'
-        profile_plus_advertise = 'PROFILE_PLUS_ADVERTISE'
-        profile_plus_analyze = 'PROFILE_PLUS_ANALYZE'
-        profile_plus_create_content = 'PROFILE_PLUS_CREATE_CONTENT'
-        profile_plus_creative_management = 'PROFILE_PLUS_CREATIVE_MANAGEMENT'
-        profile_plus_creator_management = 'PROFILE_PLUS_CREATOR_MANAGEMENT'
-        profile_plus_facebook_access = 'PROFILE_PLUS_FACEBOOK_ACCESS'
-        profile_plus_full_control = 'PROFILE_PLUS_FULL_CONTROL'
-        profile_plus_global_structure_management = 'PROFILE_PLUS_GLOBAL_STRUCTURE_MANAGEMENT'
-        profile_plus_manage = 'PROFILE_PLUS_MANAGE'
-        profile_plus_manage_leads = 'PROFILE_PLUS_MANAGE_LEADS'
-        profile_plus_messaging = 'PROFILE_PLUS_MESSAGING'
-        profile_plus_moderate = 'PROFILE_PLUS_MODERATE'
-        profile_plus_moderate_delegate_community = 'PROFILE_PLUS_MODERATE_DELEGATE_COMMUNITY'
-        profile_plus_revenue = 'PROFILE_PLUS_REVENUE'
-        read_page_mailboxes = 'READ_PAGE_MAILBOXES'
-        view_monetization_insights = 'VIEW_MONETIZATION_INSIGHTS'
 
     class SurveyBusinessType:
         advertiser = 'ADVERTISER'
@@ -799,6 +779,16 @@ class Business(
         physical_store = 'PHYSICAL_STORE'
         website = 'WEBSITE'
 
+    # @deprecated get_endpoint function is deprecated
+    @classmethod
+    def get_endpoint(cls):
+        return 'agencies'
+
+    # @deprecated api_create is being deprecated
+    def api_create(self, parent_id, fields=None, params=None, batch=None, success=None, failure=None, pending=False):
+        from facebook_business.adobjects.adaccount import AdAccount
+        return AdAccount(api=self._api, fbid=parent_id).create_agency(fields, params, batch, success, failure, pending)
+
     def api_get(self, fields=None, params=None, batch=None, success=None, failure=None, pending=False):
         from facebook_business.utils import api_utils
         if batch is None and (success is not None or failure is not None):
@@ -1075,6 +1065,7 @@ class Business(
             'creative_test_config': 'map',
             'description': 'string',
             'end_time': 'int',
+            'execution_options': 'list<execution_options_enum>',
             'name': 'string',
             'objectives': 'list<Object>',
             'observation_end_time': 'int',
@@ -1083,6 +1074,7 @@ class Business(
             'viewers': 'list<int>',
         }
         enums = {
+            'execution_options_enum': AdStudy.ExecutionOptions.__dict__.values(),
             'type_enum': AdStudy.Type.__dict__.values(),
         }
         request = FacebookRequest(
@@ -2275,7 +2267,7 @@ class Business(
         param_types = {
             'request_role': 'request_role_enum',
             'since': 'datetime',
-            'source': 'source_enum',
+            'source': 'list<source_enum>',
             'status': 'string',
             'until': 'datetime',
         }
@@ -4626,15 +4618,17 @@ class Business(
         'vertical': 'string',
         'vertical_id': 'unsigned int',
         'whatsapp_business_manager_messaging_limit': 'WhatsappBusinessManagerMessagingLimit',
+        'business': 'string',
+        'permitted_tasks': 'list<PermittedTasks>',
     }
     @classmethod
     def _get_field_enum_info(cls):
         field_enum_info = {}
         field_enum_info['VerificationStatus'] = Business.VerificationStatus.__dict__.values()
         field_enum_info['WhatsappBusinessManagerMessagingLimit'] = Business.WhatsappBusinessManagerMessagingLimit.__dict__.values()
+        field_enum_info['PermittedTasks'] = Business.PermittedTasks.__dict__.values()
         field_enum_info['TwoFactorType'] = Business.TwoFactorType.__dict__.values()
         field_enum_info['Vertical'] = Business.Vertical.__dict__.values()
-        field_enum_info['PermittedTasks'] = Business.PermittedTasks.__dict__.values()
         field_enum_info['SurveyBusinessType'] = Business.SurveyBusinessType.__dict__.values()
         field_enum_info['TimezoneId'] = Business.TimezoneId.__dict__.values()
         field_enum_info['PagePermittedTasks'] = Business.PagePermittedTasks.__dict__.values()

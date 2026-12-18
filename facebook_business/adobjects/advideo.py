@@ -162,6 +162,7 @@ class AdVideo(
         atlas_video = 'ATLAS_VIDEO'
         audio_broadcast = 'AUDIO_BROADCAST'
         audio_comment = 'AUDIO_COMMENT'
+        brand_pitch_submission = 'BRAND_PITCH_SUBMISSION'
         broadcast = 'BROADCAST'
         canvas = 'CANVAS'
         cms_media_manager = 'CMS_MEDIA_MANAGER'

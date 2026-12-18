@@ -417,8 +417,6 @@ class Page(
 
     class SubscribedFields:
         affiliation = 'affiliation'
-        agent_messages = 'agent_messages'
-        agent_questions = 'agent_questions'
         attire = 'attire'
         awards = 'awards'
         bio = 'bio'
@@ -729,7 +727,7 @@ class Page(
           api_utils.warning('`success` and `failure` callback only work for batch call.')
         from facebook_business.adobjects.adseligibility import AdsEligibility
         param_types = {
-            'ads_account_id': 'string',
+            'ads_account_id': 'unsigned int',
         }
         enums = {
         }
@@ -1563,110 +1561,6 @@ class Page(
             self.assure_call()
             return request.execute()
 
-    def get_commerce_orders(self, fields=None, params=None, batch=None, success=None, failure=None, pending=False):
-        from facebook_business.utils import api_utils
-        if batch is None and (success is not None or failure is not None):
-          api_utils.warning('`success` and `failure` callback only work for batch call.')
-        from facebook_business.adobjects.commerceorder import CommerceOrder
-        param_types = {
-            'filters': 'list<filters_enum>',
-            'state': 'list<state_enum>',
-            'updated_after': 'datetime',
-            'updated_before': 'datetime',
-        }
-        enums = {
-            'filters_enum': CommerceOrder.Filters.__dict__.values(),
-            'state_enum': CommerceOrder.State.__dict__.values(),
-        }
-        request = FacebookRequest(
-            node_id=self['id'],
-            method='GET',
-            endpoint='/commerce_orders',
-            api=self._api,
-            param_checker=TypeChecker(param_types, enums),
-            target_class=CommerceOrder,
-            api_type='EDGE',
-            response_parser=ObjectParser(target_class=CommerceOrder, api=self._api),
-        )
-        request.add_params(params)
-        request.add_fields(fields)
-
-        if batch is not None:
-            request.add_to_batch(batch, success=success, failure=failure)
-            return request
-        elif pending:
-            return request
-        else:
-            self.assure_call()
-            return request.execute()
-
-    def get_commerce_payouts(self, fields=None, params=None, batch=None, success=None, failure=None, pending=False):
-        from facebook_business.utils import api_utils
-        if batch is None and (success is not None or failure is not None):
-          api_utils.warning('`success` and `failure` callback only work for batch call.')
-        from facebook_business.adobjects.commercepayout import CommercePayout
-        param_types = {
-            'end_time': 'datetime',
-            'start_time': 'datetime',
-        }
-        enums = {
-        }
-        request = FacebookRequest(
-            node_id=self['id'],
-            method='GET',
-            endpoint='/commerce_payouts',
-            api=self._api,
-            param_checker=TypeChecker(param_types, enums),
-            target_class=CommercePayout,
-            api_type='EDGE',
-            response_parser=ObjectParser(target_class=CommercePayout, api=self._api),
-        )
-        request.add_params(params)
-        request.add_fields(fields)
-
-        if batch is not None:
-            request.add_to_batch(batch, success=success, failure=failure)
-            return request
-        elif pending:
-            return request
-        else:
-            self.assure_call()
-            return request.execute()
-
-    def get_commerce_transactions(self, fields=None, params=None, batch=None, success=None, failure=None, pending=False):
-        from facebook_business.utils import api_utils
-        if batch is None and (success is not None or failure is not None):
-          api_utils.warning('`success` and `failure` callback only work for batch call.')
-        from facebook_business.adobjects.commerceordertransactiondetail import CommerceOrderTransactionDetail
-        param_types = {
-            'end_time': 'datetime',
-            'payout_reference_id': 'string',
-            'start_time': 'datetime',
-        }
-        enums = {
-        }
-        request = FacebookRequest(
-            node_id=self['id'],
-            method='GET',
-            endpoint='/commerce_transactions',
-            api=self._api,
-            param_checker=TypeChecker(param_types, enums),
-            target_class=CommerceOrderTransactionDetail,
-            api_type='EDGE',
-            response_parser=ObjectParser(target_class=CommerceOrderTransactionDetail, api=self._api),
-        )
-        request.add_params(params)
-        request.add_fields(fields)
-
-        if batch is not None:
-            request.add_to_batch(batch, success=success, failure=failure)
-            return request
-        elif pending:
-            return request
-        else:
-            self.assure_call()
-            return request.execute()
-
     def get_conversations(self, fields=None, params=None, batch=None, success=None, failure=None, pending=False):
         from facebook_business.utils import api_utils
         if batch is None and (success is not None or failure is not None):
@@ -2087,9 +1981,9 @@ class Page(
             endpoint='/extend_thread_control',
             api=self._api,
             param_checker=TypeChecker(param_types, enums),
-            target_class=Page,
+            target_class=AbstractCrudObject,
             api_type='EDGE',
-            response_parser=ObjectParser(target_class=Page, api=self._api),
+            response_parser=ObjectParser(target_class=AbstractCrudObject, api=self._api),
         )
         request.add_params(params)
         request.add_fields(fields)

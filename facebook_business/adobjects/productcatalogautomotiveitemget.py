@@ -42,6 +42,7 @@ class ProductCatalogAutomotiveItemGet(
         capabilities_disabled_by_user = 'capabilities_disabled_by_user'
         capabilities_rendering_catalog_manager = 'capabilities_rendering_catalog_manager'
         carfax_dealership_id = 'carfax_dealership_id'
+        catalog_item_overrides = 'catalog_item_overrides'
         channels_to_integrity_status = 'channels_to_integrity_status'
         comscore_market_codes = 'comscore_market_codes'
         condition = 'condition'
@@ -97,6 +98,7 @@ class ProductCatalogAutomotiveItemGet(
         offer_disclaimer = 'offer_disclaimer'
         offer_disclaimer_url = 'offer_disclaimer_url'
         offer_type = 'offer_type'
+        override_details = 'override_details'
         previous_currency = 'previous_currency'
         previous_price = 'previous_price'
         price = 'price'
@@ -343,6 +345,7 @@ class ProductCatalogAutomotiveItemGet(
         'capabilities_disabled_by_user': 'list<CapabilitiesDisabledByUser>',
         'capabilities_rendering_catalog_manager': 'list<CapabilitiesRenderingCatalogManager>',
         'carfax_dealership_id': 'string',
+        'catalog_item_overrides': 'object',
         'channels_to_integrity_status': 'object',
         'comscore_market_codes': 'list<string>',
         'condition': 'Condition',
@@ -398,6 +401,7 @@ class ProductCatalogAutomotiveItemGet(
         'offer_disclaimer': 'string',
         'offer_disclaimer_url': 'string',
         'offer_type': 'OfferType',
+        'override_details': 'object',
         'previous_currency': 'string',
         'previous_price': 'string',
         'price': 'string',

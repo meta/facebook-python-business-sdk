@@ -142,6 +142,7 @@ class ProductFeed(
 
     class UseCase:
         creator_asset = 'CREATOR_ASSET'
+        open_catalog_offers = 'OPEN_CATALOG_OFFERS'
         open_catalog_ucp = 'OPEN_CATALOG_UCP'
 
     # @deprecated get_endpoint function is deprecated

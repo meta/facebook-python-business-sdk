@@ -18,13 +18,13 @@ github and we'll fix in our codegen framework. We'll not be able to accept
 pull request for this class.
 """
 
-class CreativeGenerations(
+class ProductFeedVehicleOffers(
     AbstractCrudObject,
 ):
 
     def __init__(self, fbid=None, parent_id=None, api=None):
-        self._isCreativeGenerations = True
-        super(CreativeGenerations, self).__init__(fbid, parent_id, api)
+        self._isProductFeedVehicleOffers = True
+        super(ProductFeedVehicleOffers, self).__init__(fbid, parent_id, api)
 
     class Field(AbstractObject.Field):
         id = 'id'
@@ -33,21 +33,28 @@ class CreativeGenerations(
         from facebook_business.utils import api_utils
         if batch is None and (success is not None or failure is not None):
           api_utils.warning('`success` and `failure` callback only work for batch call.')
-        from facebook_business.adobjects.creativegenerationsget import CreativeGenerationsGet
+        from facebook_business.adobjects.productfeedvehicleoffersget import ProductFeedVehicleOffersGet
         param_types = {
-            'generation_request_id': 'string',
+            'after': 'string',
+            'before': 'string',
+            'display_format': 'display_format_enum',
+            'fields': 'string',
+            'filter': 'string',
+            'limit': 'int',
+            'summary': 'bool',
         }
         enums = {
+            'display_format_enum': ProductFeedVehicleOffersGet.DisplayFormat.__dict__.values(),
         }
         request = FacebookRequest(
             node_id=self['id'],
             method='GET',
-            endpoint='/creative_generations',
+            endpoint='/vehicle_offers',
             api=self._api,
             param_checker=TypeChecker(param_types, enums),
-            target_class=CreativeGenerationsGet,
+            target_class=ProductFeedVehicleOffersGet,
             api_type='EDGE',
-            response_parser=ObjectParser(target_class=CreativeGenerationsGet, api=self._api),
+            response_parser=ObjectParser(target_class=ProductFeedVehicleOffersGet, api=self._api),
         )
         request.add_params(params)
         request.add_fields(fields)

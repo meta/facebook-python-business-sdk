@@ -48,6 +48,7 @@ class AdRule(
         has_issues = 'HAS_ISSUES'
 
     class UiCreationSource:
+        ads_mcp = 'ADS_MCP'
         am_account_overview_recommendations = 'AM_ACCOUNT_OVERVIEW_RECOMMENDATIONS'
         am_activity_history_table = 'AM_ACTIVITY_HISTORY_TABLE'
         am_ad_object_name_card = 'AM_AD_OBJECT_NAME_CARD'

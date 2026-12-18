@@ -34,6 +34,7 @@ class AdPromotedObject(
         custom_event_type = 'custom_event_type'
         dataset_split_id = 'dataset_split_id'
         dataset_split_ids = 'dataset_split_ids'
+        dataset_split_specs = 'dataset_split_specs'
         event_id = 'event_id'
         full_funnel_objective = 'full_funnel_objective'
         fundraiser_campaign_id = 'fundraiser_campaign_id'
@@ -174,6 +175,7 @@ class AdPromotedObject(
         'custom_event_type': 'CustomEventType',
         'dataset_split_id': 'string',
         'dataset_split_ids': 'list<string>',
+        'dataset_split_specs': 'list<map<string, string>>',
         'event_id': 'string',
         'full_funnel_objective': 'FullFunnelObjective',
         'fundraiser_campaign_id': 'string',
